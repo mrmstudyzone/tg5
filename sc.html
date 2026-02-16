@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>দ্যা গার্ডিয়ান প্রি-ক্যাডেট স্কুল - ম্যানেজমেন্ট সিস্টেম</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --sidebar-color: #2c3e50;
+            --accent-color: #1abc9c;
+            --text-color: #333;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            display: flex;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: var(--sidebar-color);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .sidebar a {
+            padding: 15px 25px;
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background-color: #34495e;
+            color: white;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        /* Main Content */
+        .content {
+            margin-left: 260px;
+            padding: 40px;
+            width: 100%;
+        }
+
+        .section {
+            display: none; /* শুরুতে সব লুকানো থাকবে */
+        }
+
+        .section.active {
+            display: block; /* শুধু একটি সেকশন দেখাবে */
+        }
+
+        /* Cards & Tables */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th { background: var(--accent-color); color: white; }
+
+        .btn-status {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            border: none;
+            color: white;
+        }
+        .paid { background: #27ae60; }
+        .due { background: #e67e22; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>দ্যা গার্ডিয়ান প্রি-ক্যাডেট স্কুল</h2>
+        <a onclick="showSection('home')" id="link-home" class="active">🏠 হোম ড্যাশবোর্ড</a>
+        <a onclick="showSection('teachers')" id="link-teachers">👨‍🏫 শিক্ষক ম্যানেজমেন্ট</a>
+        <a onclick="showSection('students')" id="link-students">🎓 ছাত্র-ছাত্রী ডাটা</a>
+        <a onclick="showSection('attendance')" id="link-attendance">📅 প্রতিদিনের হাজিরা</a>
+        <a onclick="showSection('fees')" id="link-fees">💰 বেতন ও রিপোর্ট</a>
+    </div>
+
+    <div class="content">
+        
+        <div id="home" class="section active">
+            <h1>স্বাগতম, অ্যাডমিন</h1>
+            <div class="card-grid">
+                <div class="card"><h3>মোট ছাত্র</h3><p>৪২ জন</p></div>
+                <div class="card"><h3>মোট শিক্ষক</h3><p>০৫ জন</p></div>
+                <div class="card"><h3>মাসিক আয়</h3><p>৳ ২৫,০০০</p></div>
+            </div>
+        </div>
+
+        <div id="teachers" class="section">
+            <h1>শিক্ষকদের তথ্যাদি</h1>
+            <table>
+                <tr><th>নাম</th><th>বিষয়/শাখা</th><th>হাজিরা</th><th>মাসিক বেতন</th></tr>
+                <tr><td>মাওলানা আব্দুল হক</td><td>নুরানি শাখা</td><td>উপস্থিত</td><td>৳ ৮,০০০</td></tr>
+                <tr><td>মোছাঃ রিমা আক্তার</td><td>বাংলা/ইংরেজি</td><td>উপস্থিত</td><td>৳ ৬,০০০</td></tr>
+            </table>
+        </div>
+
+        <div id="students" class="section">
+            <h1>ছাত্র-ছাত্রী ডাটাবেস</h1>
+            <table>
+                <tr><th>রোল</th><th>নাম</th><th>শ্রেণী</th><th>পিতার নাম</th></tr>
+                <tr><td>১০১</td><td>জারিফ আহমেদ</td><td>প্লে</td><td>রহিম উদ্দিন</td></tr>
+                <tr><td>১০২</td><td>সুমাইয়া আক্তার</td><td>নার্সারি</td><td>করিম আলী</td></tr>
+            </table>
+        </div>
+
+        <div id="fees" class="section">
+            <h1>বেতন ও ফি রিপোর্ট</h1>
+            <table>
+                <tr><th>ছাত্রের নাম</th><th>মাস</th><th>টাকার পরিমাণ</th><th>অবস্থা</th></tr>
+                <tr><td>জারিফ আহমেদ</td><td>জানুয়ারি</td><td>৳ ৫০০</td><td><span class="btn-status paid">পরিশোধিত</span></td></tr>
+                <tr><td>সুমাইয়া আক্তার</td><td>জানুয়ারি</td><td>৳ ৫০০</td><td><span class="btn-status due">বাকি</span></td></tr>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // সব সেকশন লুকাও
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            // সব লিংকের একটিভ ক্লাস সরাও
+            document.querySelectorAll('.sidebar a').forEach(link => link.classList.remove('active'));
+            
+            // টার্গেট সেকশন দেখাও
+            document.getElementById(sectionId).classList.add('active');
+            // বর্তমান লিংকে একটিভ ক্লাস দাও
+            document.getElementById('link-' + sectionId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
